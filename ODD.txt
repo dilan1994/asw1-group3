@@ -1,0 +1,160 @@
+
+A shared alpine pasture
+THE AGENTS DECIDE
+Farmers with herds of different sizes decide how many cows to send up each summer, and whether to keep farming.
+
+THEIR ENVIRONMENT
+The grass, which grows back, and shrubs where nobody grazes.
+
+THE FEED BACK
+Too many cows wear down the grass, too few let shrubs and forest take over.
+
+A FORM THAT FITS
+One shared pool: the pasture.
+
+ONE AGENT IS
+A farm: its herd, and how many cows it sends up.
+
+•	"How many cows does a shared alpine pasture need so that the grass is neither overgrazed nor overgrown by shrubs?"
+
+ODD- Model
+
+Overview
+
+1.	Purpose    To find out, how many cows does a shared alpine pasture need so that the grass is neither overgrazed nor overgrown by shrubs. How each farmer will interact and adapt based on the ot
+2.	Entities, State Variables, and Scaling  
+Agents: the farmers 
+Entities: the shared alpine pasture.
+State variables: grass (how fast it grows, if the gras can recover until the next year), shrubs, cows, shared pastures, farms
+Scaling: square of 200 ×200 square cells, each 5 m × 5 m in size; hence, the total area is 100 ha.
+3.	Process Overview and Scheduling
+Every year, farmers decide, cows graze, the pasture grows back or turns to shrub, farms earn their money, and farms that run out of money quit.
+
+Every year, the same steps happen in the same order:
+1.	Farmers decide. Each active farmer decides how many cows to send up this summer, by looking at how last year went. If each cow made a profit, they send one more; if not, one fewer.
+2.	Cows graze. All the cows graze the shared pasture together, and the amount of grass goes down. When there is little grass, each cow gets less to eat.
+3.	Grass grows back. After the summer, the grass grows back. Where shrubs have spread, there is less room for grass.
+4.	Shrubs change. If only a few cows grazed, the shrubs spread. If many cows grazed, they trampled the young shrubs, so the shrubs shrink.
+5.	Farms earn money. Each farm gets its income from milk and meat. Cows that ate well give more milk and are heavier when sold for meat.
+6.	Farms update their savings. Each farm adds its income to its savings. If a farm's savings fall below zero, the farmer gives up and sends no more cows.
+7.	We record the results. We save the grass, the shrubs, the total number of cows and the number of farms still farming.
+
+
+Design Concepts	
+1.	Basic principles: this concept relates the model to existing ideas, theories, hypotheses, and modeling approaches, to place the model within its larger context.
+
+Farmers send their cows up to the pasture to maximize their profit. It is in their best interest to send as many cows to pasture as possible. Too little cows on the pasture means that farmers will not maximize their profit. Too many cows in a pasture result in an unsustainable environment for farming (e.g., scrubs, dirt patches). There needs to be a balance between the amount of cows which will result in profit, but still don’t damage the pasture in a way that is not suitable for farming. This is our research question, the right amount of cows.  
+
+1. The tragedy of the commons (Hardin, 1968). When many people share one resource, each person gets the full benefit of using a bit more of it, but the cost is shared by everyone. For our farmers, one more cow brings all its milk and meat income to that farmer, while the grass it eats is lost to every farm. So each farmer has a reason to add cows, even if together they ruin the pasture. We saw the same thing in the fishing game with the lake.
+
+Reference : Hardin, G. (1968). The tragedy of the commons. Science, 162(3859), 1243–1248.
+ DOI: https://doi.org/10.1126/science.162.3859.1243
+
+2. Shared rules can protect a commons (Ostrom, 1990). Elinor Ostrom showed that the tragedy is not unavoidable. Communities often manage shared land well with their own rules. A famous example is Törbel, a Swiss alpine village, where each family could only send up as many cows as it could feed through the winter, and the pastures lasted for centuries. This is why we test a cap on cows per farm. 
+Referance: Ostrom, E. (1990). Governing the Commons: The Evolution of Institutions for Collective Action. Cambridge University Press.
+ DOI: https://doi.org/10.1017/CBO9780511807763
+3. Alpine meadows need just enough grazing.
+4. Farmers decide by simple, adaptive rules.
+
+2.	Expected Emergences 
+= condition of shared alpine pasture over time, depending on the numbers of cows that are up there. If farmers are very greedy, the pasture will have a poor quality and if they are sent to little shrubs will grow. All farmers want a healthy pasture but together they develop unsustainable farmland. 
+
+1.	The state of the pasture after 50 years: open, overgrazed or shrubland.
+2.	The total number of cows on the pasture. No one sets it; it's the sum of everyone's choices.
+3.	Patterns over time, for example cows rising, the grass crashing, farms quitting, then shrubs coming back.
+
+
+3. Adaptations 
+This concept identifies the agents’ adaptive behaviors: what decisions agents make, in response to what stimuli. All such behaviors should be identified and described separately 
+If farmers see the pastures become overgrazed, during the spring they will replant the alpine pasture to mitigate the loss of grass. Farmers can also implement rotational grazing to subdivide the pasture. Each section can be grazed to a sustainable point and then rotated. 
+4.Objectives – what does agent what to achieve  
+Farmers maximize their profit while maintaining a healthy pasture. 
+
+5. Learning 
+=how agents change their decision-making methods as a consequence of their experience
+Depending on how the quality of the pasture at the end of the summer, the farmers can decide how to behave (how many cows they need to send in the next years). If the quality is bad and not suitable for farming anymore, they can try to change their behavior in order to improve the quality. 
+Agents observe the quality of grass patches in each section/ a random seed of patches and decide how healthy the pasture is and what consequences they derive from that. 
+
+6. Prediction
+•	How the models of adaptive behavior use either explicit or implicit prediction.
+•	The rationale for how prediction is represented: is the model designed to represent how the agents actually make predictions? Or is prediction modeled as it is simply because it produces useful behavior?
+
+How agents anticipate future states or outcomes.
+More cows--> less suitable farm space (that’s what the agents predict will happen)
+
+
+The model is used to predict how different numbers of cows affect the shared alpine pasture over time. Simulation allows us to compare different grazing scenarios and strategies and identify an optimal grazing cycle and mechanism. 
+
+7. Sensing
+This concept addresses what information agents “know” and use in their behaviors.
+What information agents perceive about themselves, others, and their environment.
+•	The farmers know the state of the grass and what that means for the future of the pasture 
+•	Farmers know their own heard size
+•	Framers know if they are sustainable or profit driven
+o	Sustainable farmers chose 5 randomly chosen patches at the end of summer and evaluate the pasture condition
+o	Profit driven farmers will not evaluate pasture conditions 
+•	Not other farmer knows each other's herd size or plan --> indirect interaction 
+•	Cows only eat gras and only the gras that grows inside of the pasture
+8. Interaction
+Farmers interact only indirectly, through the shared pasture. Cows added by one farmer reduce the grass available to all, which affects every farm's income.
+
+8.	Stochasticity
+Farmer type is assigned randomly at the start, with a 70% chance of being profit-driven. The 5 inspected patches are chosen randomly each year. 
+
+10. Observation 
+Each year we record grass amounts, shrub cover, total number of cows, number of active farms and farm savings.
+Details
+70% of the time the farmers are not sustainable and send more cows than are sustainable. The farmers do not interact but have the option to look at 5 random grass patches. The sustainable 70% do that, based on the current state of the patches they base their decision on how many cows they want to send up next year. 
+4.	Initialization
+The starting state of the model at time zero (initial populations, values, and setup).
+5 farmers, each with the ability to choose a minimum of 10 to a maximum of 20 cows.  The farmers will share 100 hectares of land between them. Timeline will start from ground 0 and the pasture is 200 x 200 grid. Each patch of is a 5 x 5m cell. Each farmer is randomly assigned a starting herd of cattle ranging from 10 to 20 cows. Farmers will have a random chance of being greedy 30% and the 70% of being sustainable in farming endeavors. The pasture will start with a perfect health grass pasture. 
+Setup: a healthy pasture full of edible grass.
+The simulation starts at year 0 with 5 farms sharing a 100 ha pasture, divided into 200 × 200 patches of 5 m × 5 m. Each farm is randomly assigned a starting herd of 5 to 20 cows. Each farm has a 70% chance of being profit-driven and otherwise is sustainable. All farms start active, with equal savings of [amount]. Every patch starts with grass at 80% of its maximum. A randomly chosen 10% of patches are covered by shrubs, and these have no grass. Last year's profit per cow is set to zero.
+5.	Input Data 
+N/A
+
+6.	Sub models 
+Exact equations, rules, algorithms, and parameter values for each process listed in the overview.
+1. Farmer decisions: Each summer, active farms choose how many cows to send up based on previous grass availability, and quit farming permanently if their viability drops below a minimum threshold.
+2. Grass dynamics: All cows consume grass from the shared pasture, while remaining open grass regrows up to the un-shrubbed carrying capacity.
+3. Shrub dynamics: Whenever total cow grazing falls below a minimum maintenance threshold, shrubs expand and permanently reduce the available grazing area. 
+
+7.	Decision rule: Process says farmers decide by profit, but Learning and Sensing use pasture quality. Add the sustainable rule to Process, for example: "If more than 2 of 5 patches are overgrazed, send one cow fewer." The threshold is a placeholder.
+8.	70%: Your Details paragraph can read as 70% of farmers or 70% of the time, and calls both groups 70%. Confirm which you mean.
+9.	Replanting and rotation: These appear only in Adaptation. Add them to Process and Submodels, or remove them. I'd remove them.
+10.	Cow cap: You say you test one, but no step applies it.
+11.	Entities: The pasture isn't an agent. List farms as agents, patches as entities, and cows as a farm state variable.
+12.	Learning: Changing herd size is adaptation. Unless farmers change the rule itself, write "No learning is included."
+13.	Prediction: Your text describes what the model predicts. Replace it with: "Farmers do not explicitly predict. Their rules implicitly assume that last year's outcome indicates what will happen next."
+14.	Purpose: The last sentence is cut off. It could end: "...based on the outcomes of earlier years affects the pasture."
+--> 10.12 and 17.12 8 min preliminary work 
+
+1.	Franziska
+•	"How many cows does a shared alpine pasture need so that the grass is neither overgrazed nor overgrown by shrubs?"
+•	Question: your system and your research question:
+Our system = a alpine pasture of 100 ha, where gras grows. 5 farmers get to choose how many cows 5-20 they want to send up there in the summer. If there are too may cows the quality of gras deteriorates, cows eat to little,  if there are too little scrubs form. 
+•	Cows graze. All the cows graze the shared pasture together, and the amount of grass goes down. When there is little grass, each cow gets less to eat.
+•	Grass grows back. After the summer, the grass grows back. Where shrubs have spread, there is less room for grass.
+•	Shrubs change. If only a few cows grazed, the shrubs spread. If many cows grazed, they trampled the young shrubs, so the shrubs shrink.
+•	
+•	Hypotheses: what you expect, and why - 
+•	+Overview purpose
+Structure: the ODD of your model
+Hypothesis: Farmers will develop a sustainable plan on their own. We believe they will do this because it is in the best interest of the Farmers to maximize their profits. Without a sustainable plan no farmer benefits, pastures will go to waste, and livestock will become malnourished, resulting in economic losses for the farmers.
+1.	Overview 2-3 Miri
+
+2.	Design 1-4 Brewer
+
+3.	Design 5-10 Haris
+
+4.	Details Dilan
+
+
+
+
+--> 28.01 final presentation 10-15 min 
+group report in your repository and your individual report
+Implement: the finished model, tested
+Analyse: scenarios, sweeps, sensitivity
+Communicate: the answer to your question, and its limits
+
