@@ -1,0 +1,17 @@
+[project]
+name = "asw1-group3"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MiriamAnna", email = "miriam.unterlercher@edu.uni-graz.at" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+asw1-group3 = "asw1_group3:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
